@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %}
+<div class="tab-content mt-4" id="nav-tabContent">
+  <div
+    class="tab-pane fade show active"
+    id="pengguna"
+    role="tabpanel"
+    aria-labelledby="nav-home-tab"
+    tabindex="0"
+  >
+    {% include "users/users.html" %}
+  </div>
+  <div
+    class="tab-pane fade"
+    id="pegawai"
+    role="tabpanel"
+    aria-labelledby="nav-profile-tab"
+    tabindex="0"
+  >
+    {% include "pegawai/pegawai.html" %}
+  </div>
+  <div
+    class="tab-pane fade"
+    id="departemen"
+    role="tabpanel"
+    aria-labelledby="nav-contact-tab"
+    tabindex="0"
+  >
+    {% include "departemen/departemen.html" %}
+  </div>
+</div>
+{% endblock %}

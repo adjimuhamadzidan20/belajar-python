@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<div class="row">
+    <div class="col">
+        <h3>{{ Heading }}</h3>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col pt-3">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">{{ Detail.judul }}</h2>
+                <span class="text-secondary">{{ Detail.public }}</span>
+                <p class="text-dark mt-2">{{ Detail.isi }}</p>
+
+                <a href="/blog" class="btn btn-primary mt-3">Kembali</a>
+            </div>
+        </div>    
+    </div>
+</div>
+
+{% endblock contents %}

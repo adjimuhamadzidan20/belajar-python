@@ -1,0 +1,53 @@
+<div class="row">
+  <div class="col-9 m-auto">
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h3>Departemen</h3>
+            <a href="/add_depart" class="btn btn-primary mt-3"
+              >Tambah Departemen</a
+            >
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col">
+            <table class="table table-striped" id="example">
+              <thead>
+                <tr>
+                  <th class="text-center">No</th>
+                  <th>Nama Divisi</th>
+                  <th class="text-center">Jumlah Pegawai</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for data in depart %}
+                <tr>
+                  <td class="text-center">{{ loop.index }}</td>
+                  <td>{{ data.nama_divisi }}</td>
+                  <td class="text-center">{{ data.jumlah_pegawai }}</td>
+                  <td class="text-center">
+                    <a
+                      href="/edit_depart/{{ data.id }}"
+                      class="btn btn-primary btn-sm"
+                      >Edit</a
+                    >
+                    <a
+                      href="/delete_depart/{{ data.id }}"
+                      onclick="return confirm('Yakin hapus?');"
+                      class="btn btn-primary btn-sm"
+                      >Delete</a
+                    >
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

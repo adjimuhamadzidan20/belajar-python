@@ -1,0 +1,90 @@
+{% extends "base.html" %} {% block content %}
+<div class="row">
+  <div class="col-9 m-auto">
+    <div class="card mt-4">
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col">
+            <h3>Tambah Pegawai Baru</h3>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <form method="POST" action="/add_pegawai">
+              <div class="mb-3">
+                <label for="exampleInputNama" class="form-label"
+                  >Nama Pegawai</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="exampleInputNama"
+                  name="nama_pegawai"
+                  placeholder="Masukan Nama Pegawai"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="exampleInputJabatan" class="form-label"
+                  >Jabatan</label
+                >
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  name="jabatan"
+                  required
+                >
+                  <option value="" selected>-- Pilih Jabatan --</option>
+                  <option value="Staff Admin">Staff Admin</option>
+                  <option value="IT Support">IT Support</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Engineer">Engineer</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="exampleInputDivisi" class="form-label"
+                  >Divisi</label
+                >
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  name="divisi"
+                  required
+                >
+                  <option value="" selected>-- Pilih Divisi --</option>
+                  <option value="Administrasi Departemen">
+                    Administrasi Departemen
+                  </option>
+                  <option value="IT Departemen">IT Departemen</option>
+                  <option value="Developer Departemen">
+                    Developer Departemen
+                  </option>
+                  <option value="Engineer Departemen">
+                    Engineer Departemen
+                  </option>
+                </select>
+              </div>
+              <div class="mb-4">
+                <label for="exampleInputEmail" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="exampleInputEmail"
+                  name="email"
+                  placeholder="Masukan Email"
+                  required
+                />
+              </div>
+              <div class="d-flex justify-content-between">
+                <a href="/" class="btn btn-primary">Kembali</a>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

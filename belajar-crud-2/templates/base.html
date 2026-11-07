@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include "partials/header.html" %}
+  </head>
+  <body>
+    <div class="container">
+      <div class="row mt-3">
+        <div class="col-9 m-auto">
+          <!-- navbar -->
+          {% include "partials/navbar.html" %}
+        </div>
+      </div>
+
+      {% block content %}{% endblock %}
+    </div>
+
+    {% include "partials/footer.html" %}
+  </body>
+</html>

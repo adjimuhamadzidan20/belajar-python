@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Django</title>
+</head>
+<body>
+    <h2>Form Data</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ formInput.as_div }}
+        <button type="submit">Simpan</button>
+    </form>
+
+</body>
+</html>

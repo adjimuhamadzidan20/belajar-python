@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<div class="row">
+    <div class="col">
+        <h3>{{ Heading }}</h3>
+    </div>
+</div>
+
+<div class="row pt-3">
+    <div class="col-3">
+        <ul class="list-group">
+            <li class="list-group-item">
+                <a href="/blog">Semua</a>
+            </li>
+
+            {% for kategori in NamaKategori %}
+            <li class="list-group-item">
+                <a href="/blog/kategori/{{ kategori.kategori__nama }}">{{ kategori.kategori__nama }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+   
+    <div class="col">
+        <div class="row">
+            {% for post in Artikels %}
+            <div class="col-6">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <a href="/blog/detail/{{ post.id }}/" class="text-decoration-none">
+                            <h3 class="card-title">{{ post.judul }}</h3>
+                        </a>
+                        <span class="text-secondary">{{ post.public }}</span>
+                        <p class="text-dark mt-2">{{ post.isi|truncatewords:30 }}</p>
+                    </div>
+                </div>    
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock contents %}

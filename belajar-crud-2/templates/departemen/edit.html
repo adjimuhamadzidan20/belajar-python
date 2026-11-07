@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block content %}
+<div class="row">
+  <div class="col-9 m-auto">
+    <div class="card mt-4">
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col">
+            <h3>Rubah Departemen</h3>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <form method="POST" action="/edit_depart/{{ depart.id }}">
+              <div class="mb-3">
+                <label for="exampleInputNamaDivisi" class="form-label"
+                  >Nama Divisi</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="exampleInputNamaDivisi"
+                  name="nama_divisi"
+                  value="{{ depart.nama_divisi }}"
+                  required
+                />
+              </div>
+              <div class="mb-4">
+                <label for="exampleInputJumlah" class="form-label"
+                  >Jumlah Pegawai</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="exampleInputJumlah"
+                  name="jumlah"
+                  value="{{ depart.jumlah_pegawai }}"
+                  required
+                />
+              </div>
+              <div class="d-flex justify-content-between">
+                <a href="/" class="btn btn-primary">Kembali</a>
+                <button type="submit" class="btn btn-primary">Rubah</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

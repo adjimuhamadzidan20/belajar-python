@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<h3>{{ Heading }}</h3>
+
+<div class="mt-3 mb-5">
+    <div class="row">
+        <div class="col-6">
+            <div class="card">
+                <div class="card-body">
+                    <form method='POST'>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nama-lengkap" class="form-label">Nama Lengkap</label>
+                            {{ Kontak.nama }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            {{ Kontak.email }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="pesan" class="form-label">Pesan</label>
+                            {{ Kontak.pesan }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock contents %}
