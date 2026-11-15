@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block tab_title %}
+{{ judul }}
+{% endblock %}
+
+{% block content %}
+<div class="row pt-5 pb-4">
+    <div class="col">
+        <h4>{{ heading }}</h4>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="nama-pengemudi" class="form-label">Nama Pengemudi</label>
+                        {{ form.namaPengemudi }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="nama-penumpang" class="form-label">Nama Penumpang</label>
+                        {{ form.namaPenumpang }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="profil" class="form-label">Foto Profil</label>
+                        {{ form.profil }}
+                    </div>
+                    <div class="mb-5">
+                        <label for="tujuan" class="form-label">Tujuan</label>
+                        {{ form.tujuan }}
+                    </div>
+                    <a href="{% url 'pulangpergi:index' %}" class="btn-solid theme-primary">Kembali</a>
+                    <button type="submit" class="btn-solid theme-primary">Simpan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

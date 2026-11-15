@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block tab_title %}
+{{ judul }}
+{% endblock %}
+
+{% block content %}
+<div class="row pt-5 pb-4">
+    <div class="col">
+        <h4>{{ heading }}</h4>
+    </div>
+</div>
+
+{% comment %} pesan popup {% endcomment %}
+{% if messages %}
+    {% for pesan in messages %}
+    <div class="alert theme-success" role="alert">
+        <p>{{ pesan }}</p>
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row mt-5">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <a href="{% url 'pulangpergi:create' %}" class="btn-solid theme-primary mb-3">Tambah +</a>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">No</th>
+                            <th scope="col">Penumpang</th>
+                            <th scope="col">Pengemudi</th>
+                            <th scope="col">Tujuan</th>
+                            <th scope="col">Profil</th>
+                            <th scope="col">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in tujuan %}
+                        <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td>{{ data.namaPenumpang }}</td>
+                            <td>{{ data.namaPengemudi }}</td>
+                            <td>{{ data.tujuan }}</td>
+                            <td>
+                                <img src="{{ data.profil.url }}" 
+                                class="img-thumbnail object-fit-cover rounded-0" alt="{{ data.namaPenumpang }}" style="width: 85px; height: 85px;">    
+                            </td>
+                            <td>
+                                <a href="{% url 'pulangpergi:delete' data.slug %}" class="btn-solid btn-sm theme-danger">Hapus</a>
+                                <a href="{% url 'pulangpergi:update' data.slug %}" class="btn-solid btn-sm theme-warning">Ubah</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
