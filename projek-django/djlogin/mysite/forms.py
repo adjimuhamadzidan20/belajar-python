@@ -1,7 +1,42 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
 from django.contrib.auth.models import User
 
+# form change password
+class ChangePasswordUsersForm(PasswordChangeForm):
+    class Meta:
+        model = User
+        fields = ['old_password', 'new_password1', 'new_password2']
+        labels = {
+            'old_password': 'Old Password',
+            'new_password1': 'New Password 1',
+            'new_password2': 'New Password 2',
+        }
+        widgets = {
+            'old_password': forms.PasswordInput(
+                attrs={
+                    'class': 'form-control',
+                    'id': 'old_password',
+                    'name': 'old_password'
+                }
+            ),
+            'new_password1': forms.PasswordInput(
+                attrs={
+                    'class': 'form-control',
+                    'id': 'new_password1',
+                    'name': 'new_password1'
+                }
+            ),
+            'new_password2': forms.PasswordInput(
+                attrs={
+                    'class': 'form-control',
+                    'id': 'new_password2',
+                    'name': 'new_password2'
+                }
+            ),
+        }
+
+# form register user
 class RegisterUserForm(UserCreationForm):
     class Meta:
         model = User
